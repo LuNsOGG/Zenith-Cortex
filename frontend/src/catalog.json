@@ -1,0 +1,181 @@
+[
+  {
+    "id": "hoy",
+    "title": "Hoy",
+    "group": "Organización",
+    "stage": "1.2",
+    "summary": "Tu día de un vistazo, desde pendientes hasta próximas citas.",
+    "sections": [
+      ["Panel diario", "Consulta tus pendientes y el siguiente evento sin cambiar de vista."],
+      ["Progreso orbital", "El porcentaje refleja las tareas que completaste hoy."],
+      ["Widgets previstos", "En la próxima etapa podrás elegir y ordenar los resúmenes de las demás áreas."]
+    ],
+    "links": [
+      "hoy"
+    ]
+  },
+  {
+    "id": "planificacion",
+    "title": "Planificación",
+    "group": "Organización",
+    "stage": "1.2",
+    "summary": "Tareas y calendario en un mismo lugar.",
+    "sections": [
+      ["Tareas", "Prioriza, edita, completa y filtra por área."],
+      ["Calendario", "Consulta tus actividades por fecha y organiza tus citas."],
+      ["Hábitos y recordatorios", "Más adelante se podrán repetir actividades y configurar avisos."]
+    ],
+    "links": [
+      "tareas",
+      "calendario"
+    ]
+  },
+  {
+    "id": "configuracion",
+    "title": "Configuración",
+    "group": "Sistema",
+    "stage": "1.9",
+    "summary": "Apariencia, perfil, horarios y preferencias.",
+    "sections": [
+      ["Perfil", "Cambia el nombre del saludo para esta sesión de prueba."],
+      ["Apariencia y hora", "Elige tema claro u oscuro y formato de 12 o 24 horas."],
+      ["Conexiones y permisos", "La revisión de accesos y de conectores se incorporará junto con los servicios reales."]
+    ],
+    "links": [
+      "configuracion"
+    ]
+  },
+  {
+    "id": "entrenamiento",
+    "title": "Entrenamiento",
+    "group": "Personal",
+    "stage": "1.3",
+    "summary": "Rutinas, cargas y evolución de tus entrenamientos.",
+    "sections": [
+      ["Historial de Hevy", "Reúne las sesiones por fecha, ejercicio, series, repeticiones y carga."],
+      ["Rutinas y marcas", "Compara tus mejores series y el volumen de cada ejercicio en periodos equivalentes."],
+      ["Progreso semanal", "Consulta frecuencia, duración y tendencias por grupo muscular."]
+    ],
+    "links": [],
+    "area": "Entrenamiento"
+  },
+  {
+    "id": "nutricion",
+    "title": "Nutrición",
+    "group": "Personal",
+    "stage": "1.4",
+    "summary": "Recetas, porciones y nutrientes de cada comida.",
+    "sections": [
+      ["Recetario", "Ajusta las cantidades de ingredientes al número de porciones de cada platillo."],
+      ["Registro diario", "Consulta energía, proteínas, carbohidratos, grasas, fibra y micronutrientes por comida y por día."],
+      ["Plan semanal", "Organiza comidas, inventario y una lista de compras a partir de las recetas elegidas."]
+    ],
+    "links": []
+  },
+  {
+    "id": "universidad",
+    "title": "Universidad",
+    "group": "Estudio y trabajo",
+    "stage": "1.5",
+    "summary": "Materias, evaluaciones y fechas de entrega.",
+    "sections": [
+      ["Semestres", "Organiza materias, horarios y documentos por periodo."],
+      ["Evaluaciones", "Revisa calificaciones, ponderaciones y promedios por materia."],
+      ["Entregas y exámenes", "Relaciona cada compromiso con su materia y muéstralo en la agenda."]
+    ],
+    "links": [],
+    "area": "Universidad"
+  },
+  {
+    "id": "trabajo",
+    "title": "Trabajo",
+    "group": "Estudio y trabajo",
+    "stage": "1.5",
+    "summary": "Jornadas, pendientes personales y vacaciones.",
+    "sections": [
+      ["Horario", "Organiza tus bloques de trabajo y descansos."],
+      ["Pendientes", "Agrupa recordatorios personales relacionados con tu jornada."],
+      ["Vacaciones", "Consulta días previstos y periodos de ausencia."]
+    ],
+    "links": []
+  },
+  {
+    "id": "ingenieria",
+    "title": "Ingeniería",
+    "group": "Ingeniería",
+    "stage": "1.6",
+    "summary": "Proyectos, versiones y pruebas de ingeniería.",
+    "sections": [
+      ["Proyectos", "Agrupa hitos y entregables de ZenithAircraft, ZenithRocket, SixPack y otros proyectos."],
+      ["Pruebas y requisitos", "Relaciona cada criterio con su versión, resultado y evidencia."],
+      ["Repositorios", "Consulta incidencias y versiones de los proyectos que decidas conectar."]
+    ],
+    "links": [],
+    "area": "Proyectos"
+  },
+  {
+    "id": "impresion-3d",
+    "title": "Impresión 3D",
+    "group": "Ingeniería",
+    "stage": "1.7",
+    "summary": "Impresoras, filamentos y costos por pieza.",
+    "sections": [
+      ["Impresoras y perfiles", "Relaciona el modelo, la boquilla y los ajustes de impresión con cada material."],
+      ["Filamentos", "Consulta el peso disponible, el color y el costo de cada bobina."],
+      ["Cola e historial", "Compara cantidad de material, tiempo y costo estimados con el resultado de cada pieza."]
+    ],
+    "links": []
+  },
+  {
+    "id": "aviacion",
+    "title": "Aviación",
+    "group": "Ingeniería",
+    "stage": "1.8",
+    "summary": "Bitácora personal, formación y objetivos de vuelo.",
+    "sections": [
+      ["Bitácora", "Agrupa sesiones por fecha, aeronave y duración."],
+      ["Horas de vuelo", "Consulta acumulados por periodo y separa las sesiones de simulador."],
+      ["Formación", "Organiza prácticas, próximos hitos y material de estudio."]
+    ],
+    "links": []
+  },
+  {
+    "id": "finanzas",
+    "title": "Finanzas",
+    "group": "Personal",
+    "stage": "1.8",
+    "summary": "Presupuestos, gastos y metas de ahorro.",
+    "sections": [
+      ["Movimientos", "Anota ingresos y gastos manuales por fecha y categoría."],
+      ["Presupuestos", "Compara lo presupuestado con lo registrado por periodo."],
+      ["Ahorro", "Visualiza el avance de metas que tú definas."]
+    ],
+    "links": []
+  },
+  {
+    "id": "objetivos",
+    "title": "Objetivos",
+    "group": "Organización",
+    "stage": "1.8",
+    "summary": "Metas personales, formación y planes a largo plazo.",
+    "sections": [
+      ["Metas", "Define un objetivo, un plazo y una medida de avance."],
+      ["Desarrollo profesional", "Organiza maestrías, becas, convocatorias y requisitos."],
+      ["Seguimiento", "Vincula hitos y tareas, y revisa el avance por periodo."]
+    ],
+    "links": []
+  },
+  {
+    "id": "homelab",
+    "title": "HomeLab",
+    "group": "Sistema",
+    "stage": "1.9",
+    "summary": "Recursos del servidor, servicios y respaldos.",
+    "sections": [
+      ["Recursos", "Consulta tendencias de temperatura, CPU, RAM y almacenamiento."],
+      ["Servicios", "Revisa disponibilidad, tiempo en línea e incidencias."],
+      ["Respaldos", "Distingue el último respaldo de la última restauración verificada."]
+    ],
+    "links": []
+  }
+]

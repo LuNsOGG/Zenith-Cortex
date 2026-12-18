@@ -1,0 +1,100 @@
+@import "tailwindcss" source(none);
+@import "./shell.css";
+@import "./panels.css";
+@import "./responsive.css";
+@import "./modules.css";
+@source "./*.tsx";
+
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Grotesk;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+body { margin:0; font-family:Inter,system-ui,sans-serif; background:#090911; }
+.app {
+  --bg:#090911;
+  --side:#0d0d19;
+  --panel:#131320;
+  --floating:#191829;
+  --soft:#1b1a2c;
+  --line:#ffffff13;
+  --edge:#aea7f22b;
+  --fg:#f5f5ff;
+  --muted:#aeaec5;
+  --faint:#9594b0;
+  --lilac:#b698ff;
+  --accent:#a680ff;
+  --track:#342b53;
+  --hover:#aa9fff0e;
+  --accent-soft:#9264ff1c;
+  --beam:#9261ff3b;
+  --grid:#bca3ff0c;
+  --red:#ff7997;
+  --yellow:#ffbb71;
+  --blue:#7baeff;
+  --mint:#6fe1c6;
+  --shadow:0 8px 20px #00000010;
+  --display:Grotesk,Inter,sans-serif;
+  background:var(--bg); color:var(--fg); color-scheme:dark;
+  min-height:100dvh; font-size:1rem; line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+.app.light {
+  --bg:#f2f2fc; --side:#faf9ff; --panel:white; --floating:white; --soft:#efedfa;
+  --line:#2c174817; --edge:#3d206825; --fg:#221e38; --muted:#554f6b; --faint:#68637f;
+  --lilac:#6137bf; --accent:#6b3cd2; --track:#d9cff3; --hover:#6e42a70b;
+  --accent-soft:#8154db1a; --beam:#8156e723; --grid:#5c368d12; --red:#bc2b54;
+  --yellow:#a95805; --blue:#4163c3; --mint:#187560; --shadow:0 4px 25px #2d175309;
+  color-scheme:light;
+}
+button,input,select,kbd { font:inherit; color:inherit; }
+button,select { cursor:pointer; }
+button { border-radius:8px; transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s; }
+button:disabled { cursor:default; opacity:.5; }
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible {
+  outline:3px solid var(--lilac); outline-offset:3px;
+}
+main:focus { outline:none; }
+svg { flex-shrink:0; }
+.lucide { stroke-width:1.8; }
+button:active:not(:disabled) { filter:brightness(1.13); }
+.skip { position:fixed; left:16px; top:-6rem; padding:12px 18px; background:var(--floating); z-index:12; }
+.skip:focus { top:12px; }
+::selection { background:#733fde; color:white; }
+h1,h2 { font-family:var(--display); letter-spacing:-.035em; line-height:1.16; font-weight:600; }
+h1 { font-size:clamp(2.1rem,3.5vw,3.2rem); overflow-wrap:anywhere; }
+h2 { font-size:1.31rem; display:flex; align-items:center; gap:11px; }
+h2 svg { color:var(--lilac); width:22px; height:22px; }
+.primary,.secondary,.text-button,.icon-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  font-size:.90625rem; line-height:1.25; font-weight:550;
+}
+.primary,.secondary { min-height:45px; border-radius:11px; padding:11px 18px; white-space:nowrap; }
+.primary>svg,.secondary>svg { width:19px; height:19px; stroke-width:2; }
+.primary {
+  background:linear-gradient(112deg,#9062f9,#7141ec); color:white; border:1px solid #c4a3ff59;
+  box-shadow:0 4px 22px #692ffc36, inset 0 1px #e7d7ff1f;
+}
+.primary:hover:not(:disabled) { box-shadow:0 4px 24px #8146ff67,inset 0 0 0 50px #ffffff12; }
+.secondary { background:var(--soft); border:1px solid var(--edge); }
+.secondary:hover,.icon-button:hover,.text-button:hover { background:var(--accent-soft); color:var(--lilac); }
+.icon-button { width:40px; height:40px; color:var(--muted); flex-shrink:0; }
+.icon-button svg { width:20px; height:20px; }
+.text-button { color:var(--lilac); padding:9px 7px; margin-inline-end:-7px; font-size:.875rem; }
+.area-0 { --area:var(--lilac); }
+.area-1 { --area:#66cfff; }
+.area-2 { --area:#62ddbd; }
+.area-3 { --area:#f198ce; }
+.light .area-1 { --area:#0074a6; }
+.light .area-2 { --area:#15785f; }
+.light .area-3 { --area:#a83880; }
+.area-label { display:inline-flex; color:var(--area); gap:6px; align-items:center; }
+.area-label svg,.item-meta svg { width:15px; height:15px; }

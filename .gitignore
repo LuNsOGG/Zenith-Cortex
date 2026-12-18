@@ -1,0 +1,86 @@
+# Configuración local y secretos. Solo la plantilla de la raíz es pública.
+.env
+.env.*
+!/.env.example
+.envrc
+secrets/
+.secrets/
+credentials/
+credentials*.json
+client_secret*.json
+token*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519*
+.ssh/
+
+# Datos de ejecución, bases locales y respaldos
+/data/
+/private/
+/local/
+/storage/
+/volumes/
+/infrastructure/data/
+/infrastructure/volumes/
+pgdata/
+postgres-data/
+backups/
+dumps/
+exports/
+uploads/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.backup
+*.sql.gz
+*.bak
+
+# Registros y archivos temporales
+logs/
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+.tmp/
+.cache/
+
+# Frontend
+# Boceto original conservado solo en la laptop, fuera de la interfaz.
+/frontend/src/assets/orbita-violeta.png
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+
+# Equipo y editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
