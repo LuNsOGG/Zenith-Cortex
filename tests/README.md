@@ -21,19 +21,21 @@ Para probar el validador por separado, ejecutar `node --test tests/validar-proye
 | TEST-036 | Copia local | Generar el traspaso, repetir la actualización y comprobar que conserva notas y refleja versión, última entrega y tareas disponibles sin depender del chat |
 | TEST-037 | Repositorio | Validar diez perfiles de desarrollo y probar rutas de escritura repetidas, anidadas, independientes y de solo lectura sin lanzar agentes |
 | TEST-038 | HTML sin conexión | Recorrer las trece fichas, distinguir tres accesos de demo y diez diseños, filtrar, buscar términos con y sin acento, comprobar el regreso y abrir atajos laterales |
-| TEST-039 | Documentación y demo | Comparar catálogo, guía y plan con los estilos y tareas reales. Verificar etapas 1.2 a 1.9 en orden y dependencia del backend respecto a 1.9 |
-| TEST-040 | Demo de Dashboard personalizable | Cambiar la posición de un widget, ocultarlo y restablecer la disposición. Comprobar que las tareas y el calendario conservan los mismos registros. |
+| TEST-039 | Documentación y demo | Comparar catálogo, guía y plan con los estilos y tareas reales. Verificar con las [pruebas de continuidad](continuidad.test.mjs) que la API sigue a 1.2, que el piloto sigue al núcleo y que las ampliaciones se eligen por separado tras el piloto |
+| TEST-040 | HTML sin conexión · [Widgets](../frontend/scripts/probar-widgets.mjs) | Crear tarea y cita, mover y ocultar widgets, ajustar columnas y periodos, probar Escape, cancelar y recuperar la disposición desde el panel vacío. Comparar los registros de Tareas y Calendario antes y después. Comprobar que la recarga vuelve a la muestra inicial. |
 | TEST-041 | Demo de Entrenamiento | Contrastar dos sesiones sintéticas, sus totales y la unidad de carga. Revisar los estados sin historial y sin acceso externo. |
 | TEST-042 | Demo de Nutrición | Ajustar una receta ficticia a dos tamaños y contrastar cantidades, energía, nutrientes y procedencia. Probar datos incompletos. |
-| TEST-043 | Demo de Universidad y trabajo | Modificar una entrega y un turno ficticio y revisar el resultado en la agenda, con sus áreas correctas. |
+| TEST-043 | Demo de Universidad o Trabajo | Modificar una entrega o un turno ficticio según el módulo elegido y comprobar que la agenda refleja un solo registro con su área correcta. |
 | TEST-044 | Demo de Ingeniería | Abrir un caso simulado y otro de banco con distintas versiones. Verificar que ninguno se presenta como validación física de un vehículo. |
 | TEST-045 | Demo de Impresión 3D | Comparar una impresión estimada y su resultado de ejemplo. Comprobar unidades, precio por masa y ausencia de control físico. |
-| TEST-046 | Demo de Aviación, objetivos y finanzas | Probar horas de dos tipos, un hito con fecha y dos importes en monedas distintas con datos ficticios. |
-| TEST-047 | Demo de HomeLab y revisión integral | Recorrer los módulos a 360, 768 y 1440 px. Documentar estados vacíos y de error, ajustes, accesibilidad y aprobación de la interfaz completa. |
+| TEST-046 | Demo de Aviación, Objetivos o Finanzas | Según la herramienta elegida, probar horas de dos tipos, un hito con fecha o dos importes en monedas distintas con datos ficticios. |
+| TEST-047 | Demo de HomeLab | Revisar la vista y su resumen a 360, 768 y 1440 px. Comprobar origen simulado, unidades y estados vacíos y de error. Registrar la revisión de Luis sin consultar equipos reales. |
 
 ## Producto y operación
 
-TEST-004 y TEST-005 disponen de [pruebas de navegador](../frontend/scripts/probar-interfaz.mjs) en la fase 1. Las instrucciones de ejecución están en [frontend](../frontend/README.md). El resto de los casos de producto y operación sigue pendiente. Usar datos sintéticos y accesos de prueba autorizados. Una prueba sobre una instalación aislada no acredita el comportamiento de la Raspberry de producción.
+TEST-004 y TEST-005 disponen de [pruebas de navegador](../frontend/scripts/probar-interfaz.mjs) en la fase 1. Las instrucciones de ejecución están en [frontend](../frontend/README.md).
+
+Para TEST-006 y TEST-007, desde la raíz en `[LAPTOP / POWERSHELL]`, ejecutar `.\backend\.venv\Scripts\python.exe -B .\backend\local.py probar` con el [entorno local](../backend/README.md) preparado. La suite comprueba la [validación HTTP](../backend/tests/test_api.py) y la [integridad SQL](../backend/tests/test_integrity.py). La [comparación tras el reinicio](../backend/tests/restart.py) se ejecuta por separado al final del mismo comando. Usar datos sintéticos y accesos de prueba autorizados. Una prueba sobre una instalación aislada no acredita el comportamiento de la Raspberry de producción.
 
 | ID | Entorno | Procedimiento y resultado esperado |
 | --- | --- | --- |
@@ -43,11 +45,13 @@ TEST-004 y TEST-005 disponen de [pruebas de navegador](../frontend/scripts/proba
 | TEST-007 | Backend de prueba | Enviar títulos vacíos, intervalos inválidos y datos fuera de los límites definidos. Verificar respuesta de validación y ausencia de escrituras parciales |
 | TEST-008 | Aplicación local | Probar inicio y cierre de sesión, sesión expirada y acceso sin permiso a un registro de prueba. Ningún acceso indebido devuelve o modifica datos |
 | TEST-009 | Aplicación local | Cambiar tema y zona horaria, volver a entrar y comprobar persistencia y fecha local con un instante conocido |
+| TEST-048 | Aplicación local | Guardar orden, visibilidad, columnas y opciones de Hoy. Cerrar sesión, reiniciar y comprobar que otro cliente autorizado recupera la misma vista. Restablecerla y comparar tareas y eventos |
+| TEST-049 | Aplicación local | Partir con las ampliaciones deshabilitadas. Activar un módulo ficticio, registrar una muestra, desactivarlo y volver a habilitarlo. Verificar que la selección persiste, se conserva la muestra, las funciones del núcleo siguen disponibles y no hay conexiones externas |
 | TEST-010 | Aplicación local | Crear tareas con y sin vencimiento, editar prioridad y completar una. Recargar y comprobar los cambios en la lista |
 | TEST-011 | Aplicación local | Crear y editar citas con hora y de día completo. Confirmar que una hora final anterior al inicio no se guarda |
 | TEST-012 | Aplicación local | Probar vencimientos a ambos lados de medianoche y eventos que cruzan el día. Contrastar Hoy con la agenda. Ante fallo de la API nunca presentar ejemplos como datos reales |
 | TEST-013 | Red de prueba aislada | Iniciar el núcleo sin credenciales externas y sin salida a Internet. Crear y consultar datos por la vía local de prueba. Revisar dependencias y destinos de red para descartar IA y agentes |
-| TEST-014 | Raspberry Pi ARM64 | En una ventana autorizada, verificar arranque tras reinicio y datos persistentes. Con la laptop apagada, actualizar una tarea desde el celular y consultarla en la tablet |
+| TEST-014 | Raspberry Pi ARM64 | En una ventana autorizada, guardar una tarea, cita y disposición de Hoy desde la laptop. Reiniciar la Raspberry y apagar la laptop. Comprobar los datos y preferencias desde el celular, completar la tarea y consultarla en la tablet. Registrar tiempos, compatibilidad y estado tras el arranque |
 | TEST-015 | Piloto aislado | Contrastar configuración de servicios, puertos efectivos y conexiones permitidas. La base y la API interna no tienen rutas directas externas |
 | TEST-016 | Raspberry Pi ARM64 | Registrar carga y duración del escenario, CPU en %, RAM en MiB, temperatura en °C y almacenamiento en GiB. Medir crecimiento y probar la alerta con umbral simulado |
 | TEST-017 | Recuperación aislada | Verificar dos generaciones cifradas fuera de la microSD. Restaurar una en un destino independiente, comparar integridad y consultas, registrar duración, antigüedad y próxima revisión |

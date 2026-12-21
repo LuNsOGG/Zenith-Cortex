@@ -2,6 +2,8 @@
 
 Este catálogo recoge los 23 controles iniciales del propietario. Cada criterio describe la evidencia que se exigirá. Ningún control del servidor se da por verificado por aparecer en esta lista. Los criterios de prioridad y estado se explican en [requisitos](../requirements/README.md) y los escenarios en [pruebas](../../tests/README.md).
 
+En 0.2.0 la verificación de SEC-011 corresponde a las entradas de la [API de la laptop](../../backend/README.md) con datos ficticios. Se debe repetir para cada nueva entrada o conector. La API aún carece de autenticación de usuario y solo se ejecuta en el entorno local de desarrollo.
+
 ## Riesgos que condicionan el piloto
 
 | Riesgo | Qué debe demostrarse antes de usar datos reales |
@@ -26,7 +28,7 @@ Este catálogo recoge los 23 controles iniciales del propietario. Cada criterio 
 | SEC-008 | Mantener secretos fuera de Git, código, registros e interfaz | P0 | Los marcadores de prueba no aparecen en archivos versionables, registros, respuestas de error ni recursos públicos | Pendiente | TEST-003, TEST-029 |
 | SEC-009 | Aislar PostgreSQL | P0 | La base de datos solo admite conexiones internas previstas y carece de puerto publicado al exterior | Pendiente | TEST-015 |
 | SEC-010 | Reducir privilegios de los contenedores | P0 | Se revisan usuarios, permisos, volúmenes y capacidades de cada servicio. No hay modo privilegiado ni acceso al socket de Docker | Pendiente | TEST-030 |
-| SEC-011 | Validar entradas y datos de terceros | P0 | Se rechazan formatos, tamaños e intervalos inválidos sin cambios parciales en los datos | Pendiente | TEST-007 |
+| SEC-011 | Validar entradas y datos de terceros | P0 | Se rechazan formatos, tamaños e intervalos inválidos sin cambios parciales en los datos | Verificado | TEST-007 |
 | SEC-012 | Prevenir XSS, CSRF, inyección SQL y accesos indebidos | P0 | Se verifican el tratamiento de texto, la protección de escrituras según el mecanismo de sesión, las consultas parametrizadas y la autorización | Pendiente | TEST-031 |
 | SEC-013 | Auditar operaciones relevantes | P0 | Cada operación definida como auditable registra actor, acción, instante y resultado sin copiar contenido privado | Pendiente | TEST-032 |
 | SEC-014 | Autenticar y autorizar en la aplicación | P0 | La API deniega consultas y cambios sin permiso aun cuando el origen pertenezca a la red privada | Pendiente | TEST-008 |

@@ -3,6 +3,7 @@
 @import "./panels.css";
 @import "./responsive.css";
 @import "./modules.css";
+@import "./widgets.css";
 @source "./*.tsx";
 
 @font-face {

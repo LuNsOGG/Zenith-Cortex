@@ -1,10 +1,17 @@
-import { useState } from 'react'
-import { CalendarDays, CalendarPlus, CheckCheck, ChevronDown, CircleAlert, ListChecks, Plus, RotateCcw } from 'lucide-react'
-import { asDate, byPriority, byTime, daysFrom, displayDate, weekStart, type Mode } from './demo'
+import { Fragment, useRef, useState, type ReactNode } from 'react'
+import {
+  CalendarDays, CalendarPlus, CheckCheck, ChevronDown, CircleAlert, LayoutDashboard, Plus,
+  RotateCcw, SlidersHorizontal
+} from 'lucide-react'
+import { asDate, byPriority, byTime, daysFrom, displayDate, weekStart, type Item, type Mode } from './demo'
 import type { ViewProps } from './Pages'
-import { Empty, EventRow, TaskRow } from './ui'
+import { WidgetTitle, type Dashboard, type WidgetId } from './WidgetEditor'
+import { AreaProgress, Upcoming } from './Summaries'
+import { Empty, EventRow, TaskRow, type ItemActions } from './ui'
 
 type TodayProps = ViewProps & {
+  layout: Dashboard
+  customize: () => void
   name: string
   mode: Mode
   onMode: (mode: Mode) => void
@@ -51,15 +58,79 @@ function Progress({ completed, total }: { completed: number, total: number }) {
   </div>
 }
 
-export function Today({ name, today, now, items, mode, onMode, allTasks, calendar, create, ...actions }: TodayProps) {
-  const [selected, select] = useState(today)
+function DailyTasks({ pending, completed, allTasks, ...actions }: ItemActions & {
+  pending: Item[], completed: Item[], allTasks: () => void
+}) {
   const [expanded, expand] = useState(false)
-  const tasks = items.filter(i => i.type === 'task' && i.date === today).sort(byPriority)
+  return <section className="panel daily">
+    <div className="panel-head">
+      <WidgetTitle id="daily"/>
+      <button className="text-button" onClick={allTasks}>Ver todas</button>
+    </div>
+    <div className="task-list">
+      {pending.map(t => <TaskRow key={t.id} item={t} {...actions}/>)}
+      {!pending.length && <Empty title={completed.length ? '¡Todo listo por hoy!' : 'Sin tareas para hoy'}
+        description={completed.length ? undefined : 'Agrega una tarea para organizar tu día.'}/>}
+    </div>
+    {!!completed.length && <>
+      <button className="completed-toggle" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+        <CheckCheck size={19}/>Completadas ({completed.length})<ChevronDown size={18}/>
+      </button>
+      {expanded && <div className="task-list">
+        {completed.map(t => <TaskRow key={t.id} item={t} {...actions}/>)}
+      </div>}
+    </>}
+  </section>
+}
+
+function Agenda({ today, now, items, create, calendar, weekly, ...actions }: ViewProps & {
+  calendar: (date: string) => void, weekly: boolean
+}) {
+  const [choice, select] = useState('')
+  const week = daysFrom(weekStart(today), 7)
+  const selected = weekly && week.includes(choice) ? choice : today
+  const agenda = items.filter(i => i.type === 'event')
+  const events = agenda.filter(i => i.date === selected).sort(byTime)
+  return <section className="panel agenda">
+    <div className="panel-head">
+      <WidgetTitle id="agenda"/>
+      <button className="text-button" onClick={() => calendar(selected)}>Ver calendario</button>
+    </div>
+    {weekly && <div className="week" role="group" aria-label="Días de la semana">
+      {week.map(date => <button
+        key={date} aria-label={displayDate(date)} onClick={() => select(date)}
+        aria-pressed={date === selected} aria-current={date === today ? 'date' : undefined}>
+        <span>{displayDate(date, { weekday:'short' }).slice(0,3)}</span>
+        <strong>{asDate(date).getUTCDate()}</strong>
+        {agenda.some(i => i.date === date) && <i/>}
+      </button>)}
+    </div>}
+    <div className="event-list" aria-live="polite">
+      {events.map(i => <EventRow key={i.id} item={i} {...actions} current={selected === today && i.start <= now && now < i.end}/>)}
+      {!events.length && <Empty title="No hay eventos este día"/>}
+      {selected !== today && <button className="text-button day-add" onClick={() => create('event', selected)}>
+        <Plus size={16}/>Nuevo evento para el {displayDate(selected, { day: 'numeric', month: 'long' })}</button>}
+    </div>
+  </section>
+}
+
+export function Today({ name, mode, onMode, allTasks, calendar, layout, customize, ...view }: TodayProps) {
+  const customizeButton = useRef<HTMLButtonElement>(null)
+  const { today, now, items, create } = view
+  const { options, visible, columns } = layout
+  const tasks = items.filter(i => i.type === 'task' && i.date === today)
+    .sort(options.daily === 'priority' ? byPriority : byTime)
   const pending = tasks.filter(t => !t.done)
   const completed = tasks.filter(t => t.done)
-  const agenda = items.filter(i => i.type === 'event').sort(byTime)
-  const dailyEvents = agenda.filter(i => i.date === today)
-  const events = agenda.filter(i => i.date === selected)
+  const dailyEvents = items.filter(i => i.type === 'event' && i.date === today)
+  const panels: Record<WidgetId, ReactNode> = {
+    daily: <DailyTasks pending={pending} completed={completed} allTasks={allTasks}
+      clock={view.clock} edit={view.edit} toggle={view.toggle}/>,
+    agenda: <Agenda {...view} calendar={calendar} weekly={options.agenda === 'week'}/>,
+    areas: <AreaProgress items={items} today={today} weekly={options.areas === 'week'}/>,
+    upcoming: <Upcoming items={items} today={today} clock={view.clock} calendar={calendar}
+      days={options.upcoming === 'week' ? 7 : 3}/>
+  }
   const hour = Number(now.slice(0, 2))
   const greeting = hour < 5 || hour >= 19 ? 'Buenas noches' : hour < 12 ? 'Buenos días' : 'Buenas tardes'
   const available = mode === 'normal' || mode === 'empty'
@@ -75,6 +146,8 @@ export function Today({ name, today, now, items, mode, onMode, allTasks, calenda
         <div className="hero-actions">
           <button className="primary" onClick={() => create('task', today)}><Plus/>Nueva tarea</button>
           <button className="secondary" onClick={() => create('event', today)}><CalendarPlus/>Nuevo evento</button>
+          <button ref={customizeButton} className="secondary customize" aria-label="Personalizar Hoy" aria-haspopup="dialog"
+            title="Personalizar Hoy" onClick={customize}><SlidersHorizontal/><span>Personalizar</span></button>
         </div>
       </>}
       </div>
@@ -91,47 +164,18 @@ export function Today({ name, today, now, items, mode, onMode, allTasks, calenda
       <p>Este error forma parte de la demostración.</p>
       <button className="primary" onClick={() => onMode('normal')}><RotateCcw/>Reintentar</button>
     </section>}
-    {available && <div className="panel-grid dashboard">
-      <section className="panel daily">
-        <div className="panel-head">
-          <h2><ListChecks/>Tareas de hoy</h2>
-          <button className="text-button" onClick={allTasks}>Ver todas</button>
-        </div>
-        <div className="task-list">
-          {pending.map(t => <TaskRow key={t.id} item={t} {...actions}/>)}
-          {!pending.length && <Empty title={completed.length ? '¡Todo listo por hoy!' : 'Sin tareas para hoy'}
-            description={completed.length ? undefined : 'Agrega una tarea para organizar tu día.'}/>}
-        </div>
-        {!!completed.length && <>
-          <button className="completed-toggle" aria-expanded={expanded} onClick={() => expand(!expanded)}>
-            <CheckCheck size={19}/>Completadas ({completed.length})<ChevronDown size={18}/>
-          </button>
-          {expanded && <div className="task-list">
-            {completed.map(t => <TaskRow key={t.id} item={t} {...actions}/>)}
-          </div>}
-        </>}
-      </section>
-      <section className="panel agenda">
-        <div className="panel-head">
-          <h2><CalendarDays/>Agenda</h2>
-          <button className="text-button" onClick={() => calendar(selected)}>Ver calendario</button>
-        </div>
-        <div className="week" role="group" aria-label="Días de la semana">
-          {daysFrom(weekStart(today), 7).map(date => <button
-            key={date} aria-label={displayDate(date)} onClick={() => select(date)}
-            aria-pressed={date === selected} aria-current={date === today ? 'date' : undefined}>
-            <span>{displayDate(date, { weekday:'short' }).slice(0,3)}</span>
-            <strong>{asDate(date).getUTCDate()}</strong>
-            {agenda.some(i => i.date === date) && <i/>}
-          </button>)}
-        </div>
-        <div className="event-list" aria-live="polite">
-          {events.map(i => <EventRow key={i.id} item={i} {...actions} current={selected === today && i.start <= now && now < i.end}/>)}
-          {!events.length && <Empty title="No hay eventos este día"/>}
-          {selected !== today && <button className="text-button day-add" onClick={() => create('event', selected)}>
-            <Plus size={16}/>Nuevo evento para el {displayDate(selected, { day: 'numeric', month: 'long' })}</button>}
-        </div>
-      </section>
-    </div>}
+    {available && (visible.length
+      ? <div className={'panel-grid dashboard widget-grid columns-' + columns}>
+        {visible.map(id => <Fragment key={id}>{panels[id]}</Fragment>)}
+      </div>
+      : <section className="panel state-panel">
+        <LayoutDashboard size={32}/><h2>Sin widgets visibles</h2>
+        <p>Elige qué quieres ver debajo del resumen del día.</p>
+        <button className="secondary" aria-haspopup="dialog" onClick={() => {
+          // El botón del estado vacío desaparece al aplicar la selección.
+          customizeButton.current?.focus()
+          customize()
+        }}><Plus/>Elegir widgets</button>
+      </section>)}
   </>
 }

@@ -3,7 +3,23 @@
 Leer este resumen junto con [el contexto permanente](../PROJECT_CONTEXT.md). El bloque de estado se calcula desde [VERSION](../VERSION) y [tasks.json](tasks.json). Las notas fuera del bloque se conservan entre actualizaciones.
 
 <!-- inicio:sesion -->
-Preparando el primer cierre de sesión.
+## Versión 0.2.0
+
+### Última entrega registrada
+
+- TASK-006 · Etapa 2 · Preparar la API local y la persistencia de prueba (done)
+  - TEST-006 · 2026-12-20 · Laptop Windows x64, Python 3.12.16 y PostgreSQL 17.12 · Alembic aplicó 0001_planning desde cero y verificó el esquema. Tras reiniciar PostgreSQL y repetir la migración, las lecturas HTTP de 102 tareas y 3 eventos ficticios coincidieron en recuentos, identificadores y campos. Sin revisión previa.
+  - TEST-007 · 2026-12-20 · Laptop, FastAPI y PostgreSQL locales · 53 pruebas del backend superadas en conjunto. Se rechazaron entradas y lotes inválidos sin escrituras parciales. Al fallar la segunda escritura SQL se revirtió la primera.
+
+### Trabajo en curso, en revisión o bloqueado
+
+Sin tareas abiertas en estos estados.
+
+### Siguiente trabajo disponible
+
+- TASK-007 · Etapa 2 · Proteger la sesión del propietario y guardar preferencias (ready)
+
+Una tarea lista requiere que el propietario autorice su etapa.
 <!-- fin:sesion -->
 
 ## Notas de continuidad

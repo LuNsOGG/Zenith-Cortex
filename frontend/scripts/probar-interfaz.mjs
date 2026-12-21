@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright-core'
+import { dashboard } from './probar-widgets.mjs'
 
 const url = process.argv[2] ? pathToFileURL(resolve(process.argv[2])) : new URL('../dist/index.html', import.meta.url)
 const source = await readFile(url, 'utf8')
@@ -198,6 +199,7 @@ try {
     await navigation(page, width)
     if ([320, 360, 768, 1440].includes(width)) await modulesPage(page, width)
     if ([360, 768, 1440].includes(width)) await demo(page, width)
+    await dashboard(page, width, { button, nav, layout })
     assert.deepEqual(issues, [], 'Errores o solicitudes de red')
     await page.close()
   }

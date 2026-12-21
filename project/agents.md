@@ -24,7 +24,7 @@ La sesión principal representa al integrador. Conserva la responsabilidad de de
 3. Pedir a cada especialista un resultado breve con evidencia verificable, rutas, dudas y pruebas pendientes. La sesión principal vuelve a probar la entrega integrada.
 4. Actualizar el registro y ejecutar el [cierre de sesión](workflow.md). Conservar el trabajo sin confirmar. La sincronización con GitHub requiere autorización.
 
-## Ejemplo para la siguiente revisión del panel
+## Ejemplo de reparto para la etapa 1.2
 
 Una vez autorizada la etapa 1.2, la sesión principal puede definir el tipo de widget y encargar al especialista de interfaz los componentes en una ruta nueva. El de diseño puede preparar una hoja de estilos independiente. QA revisa los criterios y prueba la entrega combinada. La integración de importaciones, controles compartidos y HTML queda a cargo de la sesión principal.
 

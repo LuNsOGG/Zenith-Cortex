@@ -145,9 +145,12 @@ function validarExclusiones() {
   // Git evalúa nombres ficticios. No se crean muestras ni se leen secretos.
   const privadas = ['.env', 'frontend/.env.local', 'secrets/ejemplo.json', 'demo.key',
     'exports/ejemplo.csv', 'pgdata/PG_VERSION', 'backups/copia.sql.gz', 'local.db',
-    'backend/logs/app.log', 'frontend/node_modules/demo/index.js', 'backend/.venv/pyvenv.cfg']
+    'backend/logs/app.log', 'frontend/node_modules/demo/index.js', 'backend/.venv/pyvenv.cfg',
+    'local/postgres/desarrollo/PG_VERSION', 'local/postgres/prueba-ejemplo/prueba-reinicio.json',
+    'local/postgresql-17.12-4/edb.zip']
   const publicas = ['.env.example', 'AGENTS.md', 'project/tasks.json', 'docs/security/README.md',
-    'frontend/README.md', 'backend/README.md', 'scripts/validar-proyecto.mjs', 'tests/README.md']
+    'frontend/README.md', 'backend/README.md', 'scripts/validar-proyecto.mjs', 'tests/README.md',
+    'backend/requirements.txt', 'backend/migrations/versions/0001_planning.py', 'backend/local.py']
   const ignoradas = new Set(git('check-ignore', '--no-index', '--', ...privadas, ...publicas).split(/\r?\n/))
   for (const ruta of privadas) exigir(ignoradas.has(ruta), 'Git no excluye ' + ruta)
   for (const ruta of publicas) {

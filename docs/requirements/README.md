@@ -25,6 +25,8 @@ El alcance se deriva del planteamiento original y de la decisión posterior de c
 | FR-005 | Gestionar tareas locales | P0 | Se puede crear, editar y completar una tarea con título, prioridad y vencimiento opcional. El resultado persiste al recargar | Pendiente | TEST-010 |
 | FR-006 | Consultar y editar un calendario local | P0 | Se crea y modifica una cita, se admite un evento de día completo y se rechaza un intervalo horario inválido | Pendiente | TEST-011 |
 | FR-007 | Mostrar tareas y eventos reales en Hoy | P0 | El panel refleja los cambios confirmados sin duplicar entradas y usa los límites del día en la zona elegida | Pendiente | TEST-012 |
+| FR-020 | Conservar el diseño de Hoy por propietario | P0 | Orden, visibilidad, columnas y opciones se recuperan en otra sesión y tras reiniciar. Restablecer la vista conserva tareas y eventos | Pendiente | TEST-048 |
+| FR-021 | Habilitar y deshabilitar módulos disponibles por separado | P0 | Las ampliaciones empiezan inactivas. El propietario puede cambiar su selección sin perder registros, afectar al núcleo ni conectar servicios automáticamente | Pendiente | TEST-049 |
 
 ## Calidad y operación
 
@@ -32,7 +34,7 @@ El alcance se deriva del planteamiento original y de la decisión posterior de c
 | --- | --- | --- | --- | --- | --- |
 | NFR-004 | Diseñar en español para teclado y pantalla táctil | P0 | Los controles principales tienen nombre, foco visible y navegación por teclado. Las tres vistas de prueba caben sin desplazamiento horizontal de página | Verificado | TEST-004 |
 | NFR-005 | Aislar la demostración del producto operativo | P0 | Todos los datos de la primera interfaz son ficticios e identificables. El modo operativo no usa ejemplos cuando falta la API | Pendiente | TEST-005, TEST-012 |
-| NFR-006 | Conservar los datos y versionar el esquema | P0 | Las migraciones se aplican a una instancia de prueba vacía y al esquema anterior cuando exista. Tras reiniciar se recuperan las mismas filas | Pendiente | TEST-006 |
+| NFR-006 | Conservar los datos y versionar el esquema | P0 | Las migraciones se aplican a una instancia de prueba vacía y al esquema anterior cuando exista. Tras reiniciar se recuperan las mismas filas | Verificado | TEST-006 |
 | NFR-007 | Operar localmente sin IA, agentes ni proveedores externos | P0 | Con salida a Internet interrumpida en pruebas y sin credenciales externas, la API local permite consultar y modificar tareas y citas | Pendiente | TEST-013 |
 | NFR-008 | Operar en una Raspberry Pi 4 ARM64 sin la laptop | P0 | Los servicios se recuperan tras reinicio y se completa un flujo desde otro dispositivo autorizado con la laptop apagada | Pendiente | TEST-014 |
 | NFR-009 | Medir el uso de recursos del servidor | P1 | Se registran RAM, CPU, temperatura, espacio y crecimiento de datos y registros bajo carga definida. Se acuerdan límites y alertas antes de producción | Pendiente | TEST-016 |
@@ -43,22 +45,27 @@ El alcance se deriva del planteamiento original y de la decisión posterior de c
 
 ## Continuidad y ampliación de la interfaz
 
-Las entregas 1.2 a 1.9 son revisiones locales con ejemplos. Las integraciones operativas conservan sus propios requisitos y su propia validación.
+La etapa 1.2 cierra la demo local. [ADR-005](../decisions/0005-nucleo-y-modulos.md) sitúa las revisiones opcionales de FR-013 a FR-019 en fase 4, después del piloto. Las integraciones operativas conservan sus propios requisitos y su propia validación.
 
 | ID | Requisito | Prioridad | Criterio de aceptación | Estado | Prueba |
 | --- | --- | --- | --- | --- | --- |
-| NFR-014 | Retomar el trabajo desde una copia del proyecto | P0 | El inicio identifica la versión y la siguiente tarea sin abrir un chat anterior. El cierre preserva las notas manuales | Pendiente | TEST-036 |
-| NFR-015 | Coordinar especialistas de desarrollo | P0 | Hay diez perfiles identificables, una responsabilidad de integración y una comprobación de rutas de escritura declaradas | Pendiente | TEST-037 |
-| FR-011 | Explorar los módulos y sus funciones | P0 | Se consultan trece fichas con sus apartados, se distinguen vistas disponibles y futuras, y funcionan accesos rápidos, búsqueda y filtros | Pendiente | TEST-038 |
-| NFR-016 | Conservar el lenguaje visual y la secuencia de trabajo | P0 | La guía identifica los estilos y anchos aplicados. El catálogo y el plan cubren las etapas 1.2 a 1.9, y la API depende del cierre visual | Pendiente | TEST-039 |
-| FR-012 | Elegir qué aparece en Hoy y cómo se ordena | P1 | El cambio de orden y visibilidad se refleja en Hoy en escritorio y celular, y se puede volver a la vista inicial. | Pendiente | TEST-040 |
-| FR-013 | Revisar sesiones, rutinas y progreso con muestras de entrenamiento | P1 | Se recorre una sesión y se comparan series, repeticiones y cargas con unidad y periodo indicados. | Pendiente | TEST-041 |
-| FR-014 | Revisar recetas, porciones y registro de nutrientes | P1 | Al cambiar porciones se conservan proporciones y unidades y se distinguen los valores desconocidos de los ceros. | Pendiente | TEST-042 |
-| FR-015 | Relacionar materias, entregas y jornadas personales con la planificación | P1 | Se distingue el origen de cada actividad sin duplicar una entrega que cambie de fecha. | Pendiente | TEST-043 |
-| FR-016 | Explorar proyectos, hitos y evidencias por versión | P1 | Se puede ir del requisito a la evidencia y distinguir el entorno de cada prueba. | Pendiente | TEST-044 |
-| FR-017 | Explorar perfiles, inventario y costos de impresión | P1 | Cada pieza diferencia material, duración, moneda y costo previsto de los valores medidos. | Pendiente | TEST-045 |
-| FR-018 | Revisar una bitácora, metas y un presupuesto manual | P1 | Se distinguen vuelos y simulador, el progreso de metas y cantidades por moneda. | Pendiente | TEST-046 |
-| FR-019 | Revisar telemetría de ejemplo, ajustes y coherencia de las vistas | P1 | Se identifica el origen simulado de cada indicador y se documenta la revisión del conjunto por Luis antes de iniciar la API. | Pendiente | TEST-047 |
+| NFR-014 | Retomar el trabajo desde una copia del proyecto | P0 | El inicio identifica la versión y la siguiente tarea sin abrir un chat anterior. El cierre preserva las notas manuales | Verificado | TEST-036 |
+| NFR-015 | Coordinar especialistas de desarrollo | P0 | Hay diez perfiles identificables, una responsabilidad de integración y una comprobación de rutas de escritura declaradas | Verificado | TEST-037 |
+| FR-011 | Explorar los módulos y sus funciones | P0 | Se consultan trece fichas con sus apartados, se distinguen vistas disponibles y futuras, y funcionan accesos rápidos, búsqueda y filtros | Verificado | TEST-038 |
+| NFR-016 | Conservar el lenguaje visual y la secuencia de trabajo | P0 | La guía identifica los estilos y anchos aplicados. El mapa y el registro sitúan el núcleo después de 1.2 y los módulos opcionales tras el piloto, sin un orden obligatorio | Verificado | TEST-039 |
+| FR-012 | Elegir qué aparece en Hoy y cómo se ordena | P1 | El cambio de orden y visibilidad se refleja en Hoy en escritorio y celular, y se puede volver a la vista inicial. | Verificado | TEST-040 |
+
+## Vistas opcionales de fase 4
+
+| ID | Requisito | Prioridad | Criterio de aceptación | Estado | Prueba |
+| --- | --- | --- | --- | --- | --- |
+| FR-013 | Revisar sesiones, rutinas y progreso con muestras de entrenamiento | P2 | Se recorre una sesión y se comparan series, repeticiones y cargas con unidad y periodo indicados. | Aplazado | TEST-041 |
+| FR-014 | Revisar recetas, porciones y registro de nutrientes | P2 | Al cambiar porciones se conservan proporciones y unidades y se distinguen los valores desconocidos de los ceros. | Aplazado | TEST-042 |
+| FR-015 | Relacionar materias, entregas y jornadas personales con la planificación | P2 | En el módulo elegido se distingue el origen de cada actividad y un cambio de fecha se refleja una sola vez en la agenda. | Aplazado | TEST-043 |
+| FR-016 | Explorar proyectos, hitos y evidencias por versión | P2 | Se puede ir del requisito a la evidencia y distinguir el entorno de cada prueba. | Aplazado | TEST-044 |
+| FR-017 | Explorar perfiles, inventario y costos de impresión | P2 | Cada pieza diferencia material, duración, moneda y costo previsto de los valores medidos. | Aplazado | TEST-045 |
+| FR-018 | Revisar una bitácora, metas y un presupuesto manual | P2 | Según el módulo elegido, se distinguen vuelos y simulador, el progreso de metas o las cantidades por moneda. | Aplazado | TEST-046 |
+| FR-019 | Revisar la telemetría de ejemplo de HomeLab y su integración en Hoy | P2 | Se identifica el origen simulado de cada indicador y se revisan la vista y su resumen opcional con Luis. | Aplazado | TEST-047 |
 
 ## Candidatos para la fase 4
 

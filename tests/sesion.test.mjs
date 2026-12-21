@@ -30,6 +30,16 @@ test('conserva notas y saltos de línea, incluso al repetir un cierre', () => {
   assert.throws(() => actualizarBloque('notas', 'X'), /delimitadores/)
 })
 
+test('si coinciden las fechas de cierre, muestra la fase más avanzada', () => {
+  const cierre = { status:'done', updated_at:'2026-12-20', validation:[] }
+  const documento = resumen('0.2.0', [
+    { ...cierre, id:'TASK-006', phase:2, title:'API local' },
+    { ...cierre, id:'TASK-030', phase:1, title:'Plan' }
+  ])
+  assert.match(documento,/TASK-006/)
+  assert.doesNotMatch(documento,/TASK-030/)
+})
+
 test('expone bloqueos y nunca ofrece tareas con dependencias pendientes', () => {
   const documento = resumen('0.1.1', [
     { id:'TASK-001', status:'blocked', phase:1, title:'Revisión pendiente' },

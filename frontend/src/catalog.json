@@ -8,7 +8,7 @@
     "sections": [
       ["Panel diario", "Consulta tus pendientes y el siguiente evento sin cambiar de vista."],
       ["Progreso orbital", "El porcentaje refleja las tareas que completaste hoy."],
-      ["Widgets previstos", "En la próxima etapa podrás elegir y ordenar los resúmenes de las demás áreas."]
+      ["Widgets personalizables", "En Personalizar Hoy puedes ordenar, mostrar y configurar tareas, agenda, avance por área y próximos días."]
     ],
     "links": [
       "hoy"

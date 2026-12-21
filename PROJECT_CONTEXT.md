@@ -6,7 +6,9 @@ Este archivo conserva el propósito y los acuerdos del proyecto. Para retomar el
 
 Zenith Cortex es el entorno privado de organización personal de Luis. Reúne planificación, estudio, salud, ingeniería y vida personal. **Hoy** resume información útil de cada área. **Módulos** permite explorar las herramientas y su grado de avance. El calendario muestra los elementos con fecha y respeta su procedencia.
 
-La prioridad es completar y revisar la experiencia visual, módulo por módulo, antes de conectar el backend. La [demostración](Zenith-Cortex.html) funciona al abrirla en un navegador, sin servidor. Las ediciones duran una pestaña. El saludo usa Luis y la inicial L por decisión del propietario. Las actividades son ficticias. No incorporar datos personales adicionales ni datos corporativos.
+La prioridad acordada en [ADR-005](docs/decisions/0005-nucleo-y-modulos.md) es tener el núcleo operativo. Después de la demo 0.1.2 siguen el backend local en la laptop y el piloto de nube privada en una Raspberry Pi 4. Hoy, Planificación y Configuración forman el núcleo. Las demás herramientas se diseñarán y habilitarán bajo demanda tras el piloto, sin un orden fijo. Cada fase necesita autorización.
+
+La [demostración](Zenith-Cortex.html) funciona al abrirla en un navegador, sin servidor. Las ediciones duran una pestaña. En la fase 2 se prevé guardar también la distribución de Hoy y la selección de módulos. El saludo usa Luis y la inicial L por decisión del propietario. Las actividades son ficticias. No incorporar datos personales adicionales ni datos corporativos.
 
 - Interfaz en español de México. Usar la zona `America/Mexico_City`, distinguir fechas locales de instantes y conservar las unidades en todas las mediciones.
 - Conservar la [identidad visual aprobada](docs/design/README.md). Predominan tonos oscuros y violeta, trazos vectoriales, retícula y progreso orbital. Sin ilustraciones ni fondos fotográficos.
@@ -17,7 +19,9 @@ La prioridad es completar y revisar la experiencia visual, módulo por módulo, 
 
 Desarrollo y pruebas en la laptop. Código fuente de React y TypeScript en [frontend](frontend/README.md), estilos con Tailwind y CSS, compilación local con Vite. El HTML de la raíz es la copia portátil generada. Se revisa el código fuente y se comprueba el resultado en el navegador.
 
-El [diseño técnico](docs/architecture/README.md) prevé un backend modular en Python, FastAPI y PostgreSQL. El piloto se destina a una sola Raspberry Pi 4 de 8 GB, ARM64 y microSD inicial de 32 GB. La segunda Raspberry queda reservada para otro uso. La configuración efectiva del servidor se verificará cuando se autorice esa etapa.
+Desde 0.2.0 el [backend local](backend/README.md) usa Python, FastAPI y PostgreSQL para crear y consultar tareas y eventos ficticios. El [diseño técnico](docs/architecture/README.md) separa estos datos de las preferencias y la demo. La sesión del propietario y la conexión de la interfaz siguen pendientes. La versión del manifiesto del frontend sigue a la del proyecto aunque el HTML portátil siga en 0.1.2.
+
+El piloto se destina a una sola Raspberry Pi 4 de 8 GB, ARM64 y microSD inicial de 32 GB. La segunda Raspberry queda reservada para otro uso. La configuración efectiva del servidor se verificará cuando se autorice esa etapa.
 
 El plan contempla HTTPS privado por Tailscale Serve, servicios internos sin publicar, acceso SSH con clave, respaldos cifrados fuera de la microSD y ensayos de restauración. Los [controles de seguridad](docs/security/README.md) distinguen requisitos de resultados comprobados. No abrir puertos ni acceder a equipos o cuentas para preparar una maqueta.
 

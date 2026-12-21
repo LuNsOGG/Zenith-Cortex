@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict'
+
+// TEST-040. Comparar los registros de Planificación, incluso los editados en esta pestaña.
+export async function dashboard(page, width, { button, nav, layout }) {
+  const dialog = page.getByRole('dialog')
+  const activate = async control => {
+    if (width < 900) await control.tap()
+    else await control.press('Enter')
+  }
+  const open = async () => {
+    await activate(button(page, 'Personalizar Hoy'))
+    await dialog.waitFor()
+    assert(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth), 'Ancho del editor a ' + width)
+  }
+  const action = name => activate(button(dialog, name))
+  const toggle = name => activate(dialog.getByRole('switch', { name, exact: true }))
+  const configure = (name, label) => dialog.getByLabel('Configurar ' + name).selectOption({ label })
+  const titles = ['Tareas de hoy', 'Agenda', 'Avance por área', 'Próximos días']
+  const panels = page.locator('.dashboard > section')
+  async function check(order, columns = 2) {
+    await dialog.waitFor({ state: 'hidden' })
+    await layout(page, width)
+    assert.deepEqual(await panels.locator('h2').allTextContents(), order.map(i => titles[i]))
+    const boxes = await panels.evaluateAll(nodes => nodes.map(n => n.getBoundingClientRect().toJSON()))
+    if (boxes.length >= 2) {
+      const [a, b] = boxes
+      if (columns === 2 && width > 720) assert(a.right < b.left && a.top === b.top)
+      else assert(a.bottom < b.top && a.left === b.left)
+    }
+    if (boxes.length % 2) {
+      const grid = await page.locator('.dashboard').boundingBox()
+      assert.equal(boxes.at(-1).width, grid.width)
+    }
+  }
+  async function records() {
+    const rows = () => page.locator('main .task-row, main .event-row').evaluateAll(nodes => nodes.map(row => [
+      row.textContent, row.querySelector('[aria-checked]')?.getAttribute('aria-checked'),
+      row.querySelector('.priority')?.title
+    ]))
+    await nav(page, 'Tareas').click()
+    await button(page, 'Todas').click()
+    const tasks = await rows()
+    await nav(page, 'Calendario').click()
+    await page.locator('.monthly').getByText('Hoy', { exact: true }).click()
+    const date = await rows()
+    await nav(page, 'Hoy').click()
+    return { tasks, date }
+  }
+
+  // El jueves elegido cruza el cambio de año sin salir de la semana local.
+  await page.clock.setFixedTime(new Date('2026-12-31T18:00:00Z'))
+  await page.reload()
+  await page.locator('.dashboard').waitFor()
+  await check([0, 1])
+  await button(page, 'Nueva tarea').click()
+  await dialog.getByLabel('Título').fill('Tarea de prueba del panel')
+  await dialog.getByLabel('Hora opcional').fill('06:15')
+  await dialog.getByLabel('Prioridad').selectOption('Baja')
+  await button(dialog, 'Crear tarea').click()
+  await button(page, 'Nuevo evento').click()
+  await dialog.getByLabel('Título').fill('Cita de prueba del panel')
+  await button(dialog, 'Crear evento').click()
+  const before = await records()
+  assert(before.tasks.some(([text]) => text.includes('Tarea de prueba del panel')))
+  assert(before.date.some(([text]) => text.includes('Cita de prueba del panel')))
+
+  await open()
+  await action('Bajar Tareas de hoy')
+  await page.keyboard.press('Escape')
+  await check([0, 1])
+  assert(await button(page, 'Personalizar Hoy').evaluate(el => el === document.activeElement))
+  await open()
+  assert(await button(dialog, 'Subir Tareas de hoy').isDisabled())
+  await action('Subir Agenda')
+  assert(await button(dialog, 'Subir Agenda').isDisabled())
+  await toggle(titles[2])
+  await toggle(titles[3])
+  await configure(titles[0], 'Por hora')
+  await configure(titles[1], 'Solo hoy')
+  await configure(titles[3], '3 días')
+  await action('Una columna')
+  await action('Aplicar')
+  await check([1, 0, 2, 3], 1)
+  assert.equal(await page.locator('.week').count(), 0)
+  assert.equal(await page.locator('.daily .item-title').first().innerText(), 'Tarea de prueba del panel')
+  assert.equal(await page.locator('.day-link').count(), 2)
+  const pcb = page.getByRole('checkbox', { name: 'Revisar el diseño del PCB' })
+  const projects = page.locator('.area-count').filter({ hasText: 'Proyectos' })
+  await pcb.click()
+  assert.match(await projects.innerText(), /2 de 2/)
+  await button(page, 'Completadas (4)').click()
+  await pcb.click()
+  assert.match(await projects.innerText(), /1 de 2/)
+  await page.locator('.day-link').first().click()
+  await page.locator('main').getByText('Pruebas en laboratorio', { exact: true }).waitFor()
+  await nav(page, 'Configuración').click()
+  await button(page, 'Claro').click()
+  await open()
+  await action('Restablecer')
+  await action('Cancelar')
+  await nav(page, 'Hoy').click()
+  await check([1, 0, 2, 3], 1)
+
+  await open()
+  await toggle(titles[1])
+  await action('Dos columnas')
+  await configure(titles[2], 'Esta semana')
+  await action('Aplicar')
+  await check([0, 2, 3])
+  assert(await page.locator('.area-progress').getByText('Esta semana').isVisible())
+  assert.match(await projects.innerText(), /1 de 3/)
+  assert.deepEqual(await records(), before)
+  await button(page, 'Modo demo').click()
+  await action('Día vacío')
+  await check([0, 2, 3])
+  assert.equal(await panels.locator('.empty').count(), 3)
+  await button(page, 'Modo demo').click()
+  await action('Día con actividad')
+  await open()
+  for (const i of [0, 2, 3]) await toggle(titles[i])
+  await action('Aplicar')
+  await check([])
+  await activate(button(page, 'Elegir widgets'))
+  await action('Restablecer')
+  await action('Aplicar')
+  await check([0, 1])
+  assert(await button(page, 'Personalizar Hoy').evaluate(el => el === document.activeElement))
+  assert.equal(await page.locator('.week button').count(), 7)
+  assert.equal(await page.locator('.daily .item-title').first().innerText(), 'Entregar reporte de aerodinámica')
+  assert.deepEqual(await records(), before)
+  await open()
+  await toggle(titles[0])
+  await action('Aplicar')
+  await check([1])
+  await page.reload()
+  await page.locator('.app.dark').waitFor()
+  await check([0, 1])
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0, 0])
+  console.log('TEST-040 OK · ' + width + ' px · orden, opciones, columnas, visibilidad, vuelta al inicio y registros intactos')
+}

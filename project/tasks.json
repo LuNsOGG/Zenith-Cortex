@@ -103,35 +103,40 @@
       "id": "TASK-006",
       "phase": 2,
       "title": "Preparar la API local y la persistencia de prueba",
-      "description": "Definir contratos y validaciones de los primeros casos de uso, crear el esquema local y ensayar las migraciones.",
+      "description": "En la laptop, delimitar los datos de Hoy, Planificación y Configuración. Preparar FastAPI y PostgreSQL, contratos, validaciones y migraciones con datos ficticios.",
       "module": "data",
       "priority": "P0",
-      "status": "backlog",
-      "dependencies": ["TASK-005", "TASK-029"],
+      "status": "done",
+      "dependencies": ["TASK-005", "TASK-022"],
       "requirement_ids": ["NFR-006", "SEC-011"],
       "acceptance_criteria": [
+        "Los contratos del núcleo identifican el origen de los datos y los límites para futuros módulos y conectores, sin depender de cuentas externas.",
         "La base de prueba conserva los registros tras reiniciar y se puede preparar desde una instancia vacía.",
         "Las entradas inválidas se rechazan sin realizar cambios parciales."
       ],
-      "validation": [],
-      "updated_at": "2026-12-18"
+      "validation": [
+        "TEST-006 · 2026-12-20 · Laptop Windows x64, Python 3.12.16 y PostgreSQL 17.12 · Alembic aplicó 0001_planning desde cero y verificó el esquema. Tras reiniciar PostgreSQL y repetir la migración, las lecturas HTTP de 102 tareas y 3 eventos ficticios coincidieron en recuentos, identificadores y campos. Sin revisión previa.",
+        "TEST-007 · 2026-12-20 · Laptop, FastAPI y PostgreSQL locales · 53 pruebas del backend superadas en conjunto. Se rechazaron entradas y lotes inválidos sin escrituras parciales. Al fallar la segunda escritura SQL se revirtió la primera."
+      ],
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-007",
       "phase": 2,
       "title": "Proteger la sesión del propietario y guardar preferencias",
-      "description": "Resolver alta, autenticación, cierre de sesión, autorización de operaciones y configuración personal.",
+      "description": "Resolver alta, autenticación, cierre de sesión, permisos y configuración del propietario. Guardar qué módulos opcionales disponibles ha habilitado.",
       "module": "guard",
       "priority": "P0",
-      "status": "backlog",
+      "status": "ready",
       "dependencies": ["TASK-006"],
-      "requirement_ids": ["FR-003", "FR-004", "SEC-014"],
+      "requirement_ids": ["FR-003", "FR-004", "FR-021", "SEC-014"],
       "acceptance_criteria": [
         "Una sesión inválida o sin permisos no tiene acceso a datos de la aplicación.",
-        "El tema y la zona horaria del propietario se conservan entre sesiones."
+        "El tema y la zona horaria del propietario se conservan entre sesiones.",
+        "Los módulos opcionales empiezan inactivos. Se comprueba con un módulo de prueba que es posible habilitarlo y deshabilitarlo sin perder datos, activar conectores ni afectar al núcleo."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-008",
@@ -153,18 +158,19 @@
       "id": "TASK-009",
       "phase": 2,
       "title": "Conectar calendario y panel a los datos locales",
-      "description": "Implementar citas con y sin hora, calcular el día local e integrar tareas y eventos en Hoy.",
+      "description": "Implementar citas con y sin hora, calcular el día local e integrar tareas y eventos en Hoy. Guardar la personalización del panel con las preferencias del propietario.",
       "module": "core",
       "priority": "P0",
       "status": "backlog",
       "dependencies": ["TASK-008"],
-      "requirement_ids": ["FR-006", "FR-007", "NFR-005"],
+      "requirement_ids": ["FR-006", "FR-007", "FR-020", "NFR-005"],
       "acceptance_criteria": [
         "Se respetan fechas e intervalos válidos, incluso alrededor de medianoche.",
-        "El panel refleja los cambios confirmados sin duplicados y nunca sustituye datos operativos por datos ficticios."
+        "El panel refleja los cambios confirmados sin duplicados y nunca sustituye datos operativos por datos ficticios.",
+        "El orden, la visibilidad, las columnas y las opciones de los widgets se recuperan al volver a entrar. Restablecer la vista conserva las tareas y los eventos."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-010",
@@ -177,11 +183,11 @@
       "dependencies": ["TASK-009"],
       "requirement_ids": ["NFR-007", "SEC-008", "SEC-012", "SEC-013", "SEC-021", "SEC-022", "SEC-023"],
       "acceptance_criteria": [
-        "La aplicación local funciona sin cuentas externas ni acceso a Internet y no usa IA ni agentes.",
+        "La aplicación local funciona con todos los módulos opcionales inactivos, sin cuentas externas ni acceso a Internet y no usa IA ni agentes.",
         "Las pruebas locales de permisos y contenido no confiable pasan sin filtrar marcadores privados. La recuperación se verifica aparte en TASK-013."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-011",
@@ -245,11 +251,11 @@
       "dependencies": ["TASK-013"],
       "requirement_ids": ["NFR-007", "NFR-008", "NFR-009", "NFR-012"],
       "acceptance_criteria": [
-        "Se conservan los cambios después de reiniciar el servidor y se puede operar desde otro dispositivo autorizado.",
+        "Se conservan tareas, citas, preferencias y distribución de Hoy después de reiniciar el servidor. Se comprueba el acceso desde laptop, celular y tablet y el uso con la laptop apagada.",
         "Se documentan consumo, alertas, compatibilidad y límites, con una decisión explícita sobre el uso diario."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-015",
@@ -357,7 +363,7 @@
       "description": "Preparar contexto, perfiles de Codex, flujo de sesión, mapa funcional, navegación y guía visual antes de ampliar Hoy.",
       "module": "project",
       "priority": "P0",
-      "status": "in_progress",
+      "status": "done",
       "dependencies": ["TASK-005"],
       "requirement_ids": ["NFR-014", "NFR-015", "FR-011", "NFR-016"],
       "acceptance_criteria": [
@@ -366,7 +372,12 @@
         "Los trece módulos se pueden explorar desde la demo y se distingue el alcance futuro de las vistas utilizables.",
         "El sistema visual aprobado y la secuencia de las etapas 1.2 a 1.9 quedan documentados."
       ],
-      "validation": [],
+      "validation": [
+        "TEST-036 · 2026-12-18 · Laptop · Inicio y cierre desde el registro. Las pruebas de repetición y conservación de notas pasaron.",
+        "TEST-037 · 2026-12-18 · Laptop · Diez perfiles leídos con tomllib. Se comprobaron asignaciones independientes, superpuestas y de lectura. Delegación real sin ensayar.",
+        "TEST-038 · 2026-12-18 · Chrome y Edge sin conexión · Trece fichas, filtros, búsqueda y retorno a 320, 360, 768 y 1440 px. Navegación general también a 1024 y 1366 px.",
+        "TEST-039 · 2026-12-18 · Laptop · Se contrastaron el mapa y la demo, los colores de los dos temas y el orden de las etapas hasta la dependencia de la fase 2."
+      ],
       "updated_at": "2026-12-18"
     },
     {
@@ -377,133 +388,155 @@
       "module": "core",
       "description": "Elegir, ocultar y reordenar widgets en memoria, con una vista inicial recuperable y sin alterar los datos de tareas o eventos.",
       "priority": "P1",
-      "status": "backlog",
+      "status": "done",
       "dependencies": ["TASK-021"],
       "requirement_ids": ["FR-012"],
       "acceptance_criteria": [
         "El cambio de orden y visibilidad se refleja en Hoy en escritorio y celular, y se puede volver a la vista inicial."
       ],
-      "validation": [],
-      "updated_at": "2026-12-18"
+      "validation": [
+        "TEST-040 · 2026-12-20 · Laptop, Chrome y Edge sin conexión · HTML portátil a 320, 360, 768, 1024, 1366 y 1440 px. Se comprobaron cuatro widgets, opciones, orden, columnas, ocultación total, cancelación, foco y restablecimiento. Los registros de Tareas y Calendario coincidieron antes y después. La recarga reinició la demo."
+      ],
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-023",
-      "phase": 1,
-      "stage": "1.3",
+      "phase": 4,
+      "demo_stage": "1.3",
       "title": "Revisar sesiones, rutinas y progreso con muestras de entrenamiento",
       "module": "frontend",
       "description": "Representar el flujo de Hevy con una muestra local etiquetada y sin conectar cuentas.",
-      "priority": "P1",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-022"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-013"],
       "acceptance_criteria": [
         "Se recorre una sesión y se comparan series, repeticiones y cargas con unidad y periodo indicados."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-024",
-      "phase": 1,
-      "stage": "1.4",
+      "phase": 4,
+      "demo_stage": "1.4",
       "title": "Revisar recetas, porciones y registro de nutrientes",
       "module": "frontend",
       "description": "Diseñar el recetario, el plan semanal y un resumen diario con ingredientes de prueba.",
-      "priority": "P1",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-023"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-014"],
       "acceptance_criteria": [
         "Al cambiar porciones se conservan proporciones y unidades y se distinguen los valores desconocidos de los ceros."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-025",
-      "phase": 1,
-      "stage": "1.5",
+      "phase": 4,
+      "demo_stage": "1.5",
       "title": "Relacionar materias, entregas y jornadas personales con la planificación",
       "module": "frontend",
-      "description": "Revisar las vistas de materias, calificaciones, fechas, horarios y vacaciones sin datos de terceros.",
-      "priority": "P1",
+      "description": "Diseñar por separado Universidad o Trabajo según el uso elegido. Conservar como propuestas las materias, calificaciones, fechas, horarios y vacaciones, sin datos de terceros.",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-024"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-015"],
       "acceptance_criteria": [
-        "Se distingue el origen de cada actividad sin duplicar una entrega que cambie de fecha."
+        "Para el módulo elegido, se distingue el origen de cada actividad y un cambio de fecha se refleja una sola vez en la agenda."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-026",
-      "phase": 1,
-      "stage": "1.6",
+      "phase": 4,
+      "demo_stage": "1.6",
       "title": "Explorar proyectos, hitos y evidencias por versión",
       "module": "frontend",
       "description": "Prototipar requisitos, versiones y validaciones de un proyecto ficticio.",
-      "priority": "P1",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-025"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-016"],
       "acceptance_criteria": [
         "Se puede ir del requisito a la evidencia y distinguir el entorno de cada prueba."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-027",
-      "phase": 1,
-      "stage": "1.7",
+      "phase": 4,
+      "demo_stage": "1.7",
       "title": "Explorar perfiles, inventario y costos de impresión",
       "module": "frontend",
       "description": "Preparar impresoras y bobinas de ejemplo, perfiles, cola e historial sin enviar comandos.",
-      "priority": "P1",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-026"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-017"],
       "acceptance_criteria": [
         "Cada pieza diferencia material, duración, moneda y costo previsto de los valores medidos."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-028",
-      "phase": 1,
-      "stage": "1.8",
+      "phase": 4,
+      "demo_stage": "1.8",
       "title": "Revisar una bitácora, metas y un presupuesto manual",
       "module": "frontend",
-      "description": "Prototipar horas, formación y objetivos profesionales, y revisar el módulo opcional de finanzas.",
-      "priority": "P1",
+      "description": "Elegir de forma independiente Aviación, Objetivos o Finanzas y adaptar el prototipo a la necesidad que Luis indique.",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-027"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-018"],
       "acceptance_criteria": [
-        "Se distinguen vuelos y simulador, el progreso de metas y cantidades por moneda."
+        "Según el módulo elegido, se distinguen vuelos y simulador, el progreso de metas o las cantidades por moneda."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
     },
     {
       "id": "TASK-029",
-      "phase": 1,
-      "stage": "1.9",
-      "title": "Revisar telemetría de ejemplo, ajustes y coherencia de las vistas",
+      "phase": 4,
+      "demo_stage": "1.9",
+      "title": "Revisar la telemetría de ejemplo de HomeLab y su integración en Hoy",
       "module": "frontend",
-      "description": "Cerrar la revisión visual de la fase 1 con un inventario de datos y contratos para la siguiente fase.",
-      "priority": "P1",
+      "description": "Si se elige HomeLab, definir los indicadores, sus unidades y su presentación con muestras locales, sin acceso al servidor.",
+      "priority": "P2",
       "status": "backlog",
-      "dependencies": ["TASK-028"],
+      "dependencies": ["TASK-014"],
       "requirement_ids": ["FR-019"],
       "acceptance_criteria": [
-        "Se identifica el origen simulado de cada indicador y se documenta la revisión del conjunto por Luis antes de iniciar la API."
+        "Se identifica el origen simulado de cada indicador y se revisan la vista y su resumen opcional con Luis."
       ],
       "validation": [],
-      "updated_at": "2026-12-18"
+      "updated_at": "2026-12-20"
+    },
+    {
+      "id": "TASK-030",
+      "phase": 1,
+      "title": "Reordenar el plan para priorizar el núcleo y el piloto privado",
+      "description": "Registrar el acuerdo posterior a 0.1.2 y alinear el plan, las dependencias y la comprobación de continuidad.",
+      "module": "project",
+      "priority": "P0",
+      "status": "done",
+      "dependencies": ["TASK-022"],
+      "requirement_ids": ["NFR-016"],
+      "acceptance_criteria": [
+        "La API local sigue a la etapa 1.2 y el piloto en Raspberry Pi precede a las ampliaciones opcionales.",
+        "El mapa y las pruebas conservan los trece módulos y permiten elegir las ampliaciones sin un orden obligatorio.",
+        "El registro distingue el trabajo planificado de las funciones comprobadas en la demo."
+      ],
+      "validation": [
+        "TEST-039 · 2026-12-20 · Laptop, revisión documental y pruebas de continuidad · ADR-005, mapa de trece módulos y dependencias verificados. La demo sigue en 0.1.2. Primero se prevé el núcleo local, después el piloto privado y luego las ampliaciones elegidas por Luis."
+      ],
+      "updated_at": "2026-12-20"
     }
   ]
 }

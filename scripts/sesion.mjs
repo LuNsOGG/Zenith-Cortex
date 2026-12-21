@@ -49,7 +49,8 @@ function revisarPerfiles() {
 
 export function resumen(version, tareas) {
   const hechas = tareas.filter(t => t.status === 'done')
-  const ultima = hechas.slice().sort((a,b) => a.updated_at.localeCompare(b.updated_at)).at(-1)
+  // Al cerrar dos fases el mismo día, el orden de los IDs puede ser distinto al del plan.
+  const ultima = hechas.sort((a,b) => a.updated_at.localeCompare(b.updated_at) || a.phase - b.phase).at(-1)
   const ids = new Set(hechas.map(t => t.id))
   const pendientes = tareas.filter(t => activos.includes(t.status))
   const listas = tareas.filter(t => t.status === 'ready' && t.dependencies.every(id => ids.has(id)))

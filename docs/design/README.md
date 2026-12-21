@@ -21,7 +21,7 @@ Al abrir el panel debe ser posible identificar qué está pendiente, cuál es el
 - Barra lateral en escritorio y navegación táctil adaptada a tablet y celular. Revisar anchos de referencia de 360, 768 y 1440 píxeles CSS, además de los dispositivos disponibles.
 - Datos inequívocamente ficticios con estados de carga, día vacío, actividad y error. Ninguna credencial o integración es necesaria.
 
-La [evidencia de revisión](../../project/status.md) distingue la simulación en navegador de una prueba en dispositivo físico. Los casos TEST-004 y TEST-005 se describen en el [catálogo de pruebas](../../tests/README.md). Antes de conectar la API se revisará el resultado con el propietario.
+La [evidencia de revisión](../../project/status.md) distingue la simulación en navegador de una prueba en dispositivo físico. Los casos TEST-004 y TEST-005 se describen en el [catálogo de pruebas](../../tests/README.md). La demo 0.1.2 sirve de referencia para conectar el núcleo. Las demás vistas se revisarán con Luis al elegir cada módulo después del piloto, según [ADR-005](../decisions/0005-nucleo-y-modulos.md).
 
 ## Sistema visual compartido · Etapa 1.1
 
@@ -56,3 +56,18 @@ La referencia es la vista Hoy aprobada por Luis. Conservar la jerarquía de tít
 | Hasta 520 px | Fichas en una columna y filtros adaptados al ancho |
 
 La navegación completa vive en [responsive.css](../../frontend/src/responsive.css) y [modules.css](../../frontend/src/modules.css). Usar el [catálogo](../../frontend/src/catalog.json) para añadir una ficha, sus apartados y destinos. Registrar su alcance en [el mapa funcional](../../project/modules.md). Revisar que los accesos rápidos y la búsqueda con `Ctrl + K` lleguen al mismo contenido.
+
+## Personalización de Hoy · Etapa 1.2
+
+La fecha, el saludo, el resumen, las acciones y la gráfica orbital permanecen en la cabecera. **Personalizar** abre el [editor de widgets](../../frontend/src/WidgetEditor.tsx). Al abrir la demo se ven Tareas de hoy y Agenda. Las otras dos vistas son opcionales.
+
+| Widget | Opciones | Datos de Planificación |
+| --- | --- | --- |
+| Tareas de hoy | Por prioridad o por hora | Las tareas sin hora aparecen al final del orden horario. Las completadas conservan su sección desplegable |
+| Agenda | Semana o solo hoy | El selector semanal permite consultar las citas de un día. La opción Solo hoy usa la fecha local actual |
+| Avance por área | Hoy o esta semana | Tareas completadas sobre el total de cada área con actividad. La semana va de lunes a domingo |
+| Próximos días | 3 o 7 días a partir de mañana | Primera actividad por hora y cantidad restante de cada fecha con eventos o tareas pendientes. Cada fila abre esa fecha en Calendario |
+
+Los interruptores muestran u ocultan widgets y las flechas cambian el orden de lectura. Al volver a mostrar un widget se añade al final con sus opciones. **Restablecer** recupera el diseño inicial en el borrador. **Aplicar** confirma el borrador. **Cancelar** o Escape conservan el diseño anterior.
+
+La [cuadrícula](../../frontend/src/widgets.css) admite una o dos columnas. El último widget sin pareja se extiende al ancho de la fila. Hasta 720 px siempre se usa una columna. Si todos están ocultos se ofrece **Elegir widgets**. Un panel sin widgets se distingue de un día sin actividades.

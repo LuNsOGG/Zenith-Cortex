@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  CalendarPlus, Check, ChevronLeft, ChevronRight, FlaskConical, Moon, Plus, Sun, UserRound
+  CalendarPlus, Check, ChevronLeft, ChevronRight, FlaskConical, Moon, Plus, SlidersHorizontal, Sun, UserRound
 } from 'lucide-react'
 import { areas, asDate, byPriority, byTime, daysFrom, displayDate, displayName, formatTime, shift, timeZone, weekStart,
   type Area, type Item, type Mode, type Profile } from './demo'
@@ -111,8 +111,8 @@ export function ScenarioPicker({ mode, onChange }: { mode: Mode, onChange: (mode
   </div>
 }
 
-export function SettingsPage({ profile, change, mode, onMode }: {
-  profile: Profile, change: (p: Profile) => void, mode: Mode, onMode: (mode: Mode) => void
+export function SettingsPage({ profile, change, mode, onMode, customize }: {
+  profile: Profile, change: (p: Profile) => void, mode: Mode, onMode: (mode: Mode) => void, customize: () => void
 }) {
   return <section>
     <div className="page-title"><h1>Configuración</h1></div>
@@ -138,6 +138,10 @@ export function SettingsPage({ profile, change, mode, onMode }: {
           </div>
         </div>
         <div className="setting"><span>Zona horaria</span><span>{timeZone}</span></div>
+        <div className="setting">
+          <span>Widgets</span>
+          <button className="text-button" aria-haspopup="dialog" onClick={customize}><SlidersHorizontal size={16}/>Personalizar Hoy</button>
+        </div>
       </section>
       <section className="panel">
         <h2><FlaskConical/>Modo demo</h2>

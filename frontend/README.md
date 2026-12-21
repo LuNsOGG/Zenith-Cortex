@@ -2,6 +2,8 @@
 
 La [versión de trabajo](../VERSION) usa React, TypeScript, Vite y Tailwind CSS. Para verla solo hace falta abrir [Zenith-Cortex.html](../Zenith-Cortex.html) en la raíz. Este directorio contiene el proyecto de desarrollo.
 
+El manifiesto sigue la versión del proyecto. La demo portátil conserva la entrega visual 0.1.2. Sus tareas, citas y preferencias permanecen en memoria aunque se arranque la [API local](../backend/README.md). La futura conexión seguirá el [contrato del núcleo](../docs/architecture/README.md).
+
 ## Desarrollo local
 
 En `[LAPTOP / POWERSHELL]`, desde `frontend`, con Node.js y pnpm disponibles, se puede instalar el conjunto de versiones fijadas y arrancar la vista de desarrollo.
@@ -29,8 +31,9 @@ Las [pruebas de interfaz](scripts/probar-interfaz.mjs) usan Playwright con Chrom
 ## Organización
 
 - [Aplicación](src/main.tsx), [panel diario](src/Today.tsx), [vistas secundarias](src/Pages.tsx) y [ventanas](src/Dialogs.tsx).
+- [Editor de widgets](src/WidgetEditor.tsx), [resúmenes de Planificación](src/Summaries.tsx) y [distribución adaptable](src/widgets.css). La aplicación conserva la selección aplicada mientras dure la demo. El editor mantiene un borrador separado.
 - [Directorio de módulos](src/Modules.tsx), [catálogo de funciones](src/catalog.json) y [reglas visuales](src/modules.css). El buscador global y el directorio consultan los mismos datos.
 - [Componentes compartidos](src/ui.tsx), [estilos](src/style.css) y [adaptación a pantallas](src/responsive.css).
 - [Datos locales](src/demo.ts), [decisión de empaquetado](../docs/decisions/0003-demo-portatil.md) y [criterios de diseño](../docs/design/README.md).
 
-Ver [criterios de diseño](../docs/design/README.md) y los escenarios TEST-004 y TEST-005 en [pruebas](../tests/README.md).
+Ver [criterios de diseño](../docs/design/README.md) y los escenarios TEST-004, TEST-005, TEST-038 y TEST-040 en [pruebas](../tests/README.md). El mismo comando de navegador ejecuta la [prueba de widgets](scripts/probar-widgets.mjs).

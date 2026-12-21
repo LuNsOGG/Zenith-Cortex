@@ -2,6 +2,8 @@
 
 Documento de planificación para la fase 3. Esta versión no contiene instaladores ni requiere acceso al servidor.
 
+La nube privada prevista en [ADR-005](../decisions/0005-nucleo-y-modulos.md) se probará en una sola Raspberry Pi 4 después de validar el núcleo local en TASK-010. El piloto incluirá Hoy, Planificación y Configuración con las ampliaciones inactivas. TASK-011 a TASK-014 cubren el inventario, la instalación autorizada, la recuperación y el uso con la laptop apagada.
+
 | Entorno | Función | Datos permitidos |
 | --- | --- | --- |
 | Desarrollo en laptop | Interfaz, API, migraciones y pruebas rápidas | Ejemplos ficticios |

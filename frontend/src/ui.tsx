@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useId, useLayoutEffect, useRef, type ReactNode } from 'react'
 import {
   Boxes, CalendarDays, Check, CircleCheckBig, Clock3, Dumbbell, Flag, GraduationCap,
   LayoutDashboard, LayoutGrid, Settings2, UserRound, X, type LucideIcon
@@ -47,7 +47,8 @@ export function Dialog({ title, children, close }: {
   title: string, children: ReactNode, close: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  // Cerrar antes de desmontar permite al navegador devolver el foco al botón de origen.
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     dialog.querySelector<HTMLElement>('[data-initial-focus]')?.focus()

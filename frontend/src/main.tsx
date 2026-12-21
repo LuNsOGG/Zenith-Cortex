@@ -6,10 +6,11 @@ import { AreaLabel, Brand, Dialog, pages, routes, type Page } from './ui'
 import { CalendarPage, ScenarioPicker, SettingsPage, TasksPage, type ViewProps } from './Pages'
 import { Editor, Finder } from './Dialogs'
 import { Today } from './Today'
+import { initialDashboard, WidgetEditor } from './WidgetEditor'
 import { ModuleIcon, ModuleSheet, ModulesPage, quickLinks, type ModuleInfo } from './Modules'
 import './style.css'
 
-type Overlay = 'search' | 'alerts' | 'demo' | 'areas' | Item | { module: ModuleInfo } | null
+type Overlay = 'search' | 'alerts' | 'demo' | 'areas' | 'widgets' | Item | { module: ModuleInfo } | null
 function currentPage(): Page {
   return pages.find(p => p === location.hash.slice(1)) ?? 'hoy'
 }
@@ -38,6 +39,7 @@ function App() {
   const [selected, select] = useState(today)
   const [area, setArea] = useState<Area | ''>('')
   const [overlay, setOverlay] = useState<Overlay>(null)
+  const [layout, setLayout] = useState(initialDashboard)
   const [profile, change] = useState<Profile>({ name: displayName, theme: 'dark', clock: '24' })
   const [message, setMessage] = useState('')
   const visible = mode === 'empty' ? blank : items
@@ -81,6 +83,7 @@ function App() {
   }
   const openModule = (module: ModuleInfo) => setOverlay({ module })
   const close = () => setOverlay(null)
+  const customize = () => setOverlay('widgets')
   function onMode(next: Mode) {
     setMode(next)
     close()
@@ -160,16 +163,21 @@ function App() {
           </div>
         </header>
         <main id="contenido" tabIndex={-1}>
-          {page === 'hoy' && <Today {...view} name={name} mode={mode} onMode={onMode}
+          {page === 'hoy' && <Today {...view} name={name} mode={mode} onMode={onMode} layout={layout} customize={customize}
             allTasks={() => navigate('tareas')} calendar={date => { select(date); navigate('calendario') }}/>}
           {page === 'tareas' && <TasksPage {...view} area={area} setArea={setArea}/>}
           {page === 'calendario' && <CalendarPage {...view} selected={selected} select={select}/>}
           {page === 'modulos' && <ModulesPage open={openModule}/>}
-          {page === 'configuracion' && <SettingsPage profile={profile} change={change} mode={mode} onMode={onMode}/>}
+          {page === 'configuracion' && <SettingsPage profile={profile} change={change} mode={mode} onMode={onMode} customize={customize}/>}
         </main>
       </div>
     </div>
     <nav className="mobile-bar" aria-label="Navegación móvil">{pages.map(key => pageButton(key, true))}</nav>
+    {overlay === 'widgets' && <WidgetEditor layout={layout} close={close} apply={next => {
+      setLayout(next)
+      setMessage('Vista aplicada. Se reinicia al recargar.')
+      close()
+    }}/>}
     {overlay === 'areas' && <Dialog title="Tareas por área" close={close}>
       <div className="area-choices">
         {areas.map(key => <button key={key} aria-label={'Tareas de ' + key}
